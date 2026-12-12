@@ -28,13 +28,75 @@ The AWS IAM Policy Simulator was used to evaluate the permissions assigned to ea
 
 ## Role Design
 
-| IAM Role | Permissions |
+| **IAM Role** | **Permissions** |
 |---|---|
 | `S3-ReadOnly-Role` | List bucket contents and read objects |
 | `S3-Upload-Role` | List bucket contents, read objects and upload objects |
 | `S3-Application-Role` | List bucket contents and read objects; trusted by EC2 |
 
 The application role was configured with EC2 as its trusted service. No EC2 instance was launched during this lab.
+
+## Project Evidence
+
+The screenshots below show the IAM policies, role configurations, and permission tests completed during this lab.
+
+### Read-Only Role
+
+**Read-only IAM policy**
+
+![Read-only IAM policy](screenshots/01-Read-only%20IAM%20policy.png)
+
+**Read-only role**
+
+![Read-only role](screenshots/02-Read-only%20role.png)
+
+**Read-only permission simulator tests**
+
+![Read-only permission simulator tests](screenshots/03-Read-only%20permission%20simulator-tests.png)
+
+### Read-Only Cross-Bucket Restriction Tests
+
+**Actual bucket**
+
+![Actual bucket restriction test](screenshots/04-Cross-bucket%20restriction%20tests%20%281%29%20Actual%20bucket.png)
+
+**Test bucket**
+
+![Test bucket restriction test](screenshots/04-cross-bucket-restriction-tests.png-2%20%28test%20bucket%29.png)
+
+### Upload Role
+
+**Upload IAM policy**
+
+![Upload IAM policy](screenshots/05-upload-policy.png.png)
+
+**Upload role**
+
+![Upload role](screenshots/06-upload-role.png.png)
+
+**Upload permission simulator tests**
+
+![Upload permission simulator tests](screenshots/07-upload-permission-simulator-tests.png.png)
+
+### Upload Cross-Bucket Restriction Tests
+
+**Test bucket**
+
+![Upload test bucket restriction](screenshots/08-upload-cross-bucket-tests-2.png%28test%20bucket%29.png)
+
+**Actual bucket**
+
+![Upload actual bucket restriction](screenshots/08-upload-cross-bucket-tests.-1png%20%28Actual%20bucket%29.png)
+
+### Application Role
+
+**Application role configuration**
+
+![Application role](screenshots/09-application-role.png.png)
+
+**Application role permission tests**
+
+![Application role permission tests](screenshots/10-application-role-permission-tests.png.png)
 
 ## Policy Files
 
@@ -49,7 +111,7 @@ The application role reused the read-only policy.
 
 The IAM Policy Simulator was used to evaluate the following permissions:
 
-| Action | Read-only role | Upload role | Application role |
+| **Action** | **Read-only role** | **Upload role** | **Application role** |
 |---|---|---|---|
 | `s3:ListBucket` | Allowed | Allowed | Allowed |
 | `s3:GetObject` | Allowed | Allowed | Allowed |
@@ -72,8 +134,6 @@ All permission results were evaluated using the IAM Policy Simulator. No live S3
 
 See `findings/security-findings.md` for further testing details and security recommendations.
 
-
-
 ## Repository Structure
 
 ```text
@@ -86,7 +146,6 @@ aws-iam-access-control-lab/
 │   └── security-findings.md
 └── screenshots/
 ```
-
 
 ## Documentation Note
 
